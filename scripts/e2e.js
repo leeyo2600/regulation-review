@@ -125,9 +125,10 @@ try {
   assert.ok(size > 1000, 'xlsx export');
   const csv = await run("fetch('/api/export?run_id='+encodeURIComponent(current.run_id)+'&format=csv').then(r=>r.text())");
   assert.match(csv, /검토 결과,세부 판단/);
-  // results survive a reload
+  // a reload starts a new visit: previous results are cleared and the screen opens at 문서 준비
   await cdp('Page.reload');
-  await waitFor("document.readyState==='complete' && !document.getElementById('result-content').hidden", 20000);
+  await waitFor("document.readyState==='complete' && typeof initialize==='function' && !document.getElementById('panel-upload').hidden", 20000);
+  assert.ok(await run("document.getElementById('result-content').hidden"), 'no previous result after a reload');
 
   // two files: the second file's articles start while the first is still finishing (one shared pool)
   const pick = async files => {

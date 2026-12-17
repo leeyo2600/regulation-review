@@ -17,7 +17,9 @@ export default async function handler(req, res) {
   res.setHeader('Set-Cookie', [
     // No Max-Age: a session cookie, dropped when the browser closes (and refused after 12 hours anyway).
     `${COOKIE}=${await issue(password, 'access', SESSION_MS)}; Path=/; HttpOnly; SameSite=Strict${secure}`,
-    `${TICKET}=${await issue(password, 'ticket', TICKET_MS)}; Path=/; Max-Age=${TICKET_MS / 1000}; HttpOnly; SameSite=Strict${secure}`,
+    // Not HttpOnly: the main page deletes it as soon as it opens (public/web-backend.js), so it lets in one visit only.
+    // Alone it opens nothing; the screen's files and API calls still need lj_access.
+    `${TICKET}=${await issue(password, 'ticket', TICKET_MS)}; Path=/; Max-Age=${TICKET_MS / 1000}; SameSite=Strict${secure}`,
   ]);
   return res.status(200).json({ ok: true });
 }

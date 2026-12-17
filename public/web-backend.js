@@ -5,6 +5,10 @@
 // browser (IndexedDB) in the same record format the screen renders.
 (() => {
   'use strict';
+  // Every visit starts at the password page: the one-visit entry ticket is used up as soon as this page opens,
+  // and a page brought back from the browser's back/forward cache is reloaded so it goes through the password again.
+  document.cookie = 'lj_ticket=; Max-Age=0; Path=/; SameSite=Strict' + (location.protocol === 'https:' ? '; Secure' : '');
+  window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
   const realFetch = window.fetch.bind(window);
   const SERVER = '/api/review';
   const PROVIDERS = {
@@ -41,10 +45,18 @@
   }
 
   // ---------- saved runs (IndexedDB) ----------
+  // Results live only for this visit: a new visit (or reload) clears the previous ones and starts at 문서 준비.
+  // They are kept in IndexedDB during the visit so the screen can show and export them.
+  store.removeItem('lawjudge.web.lastRun');
   const db = new Promise((resolve, reject) => {
     const open = indexedDB.open('lawjudge-web', 1);
     open.onupgradeneeded = () => open.result.createObjectStore('runs', { keyPath: 'run_id' });
-    open.onsuccess = () => resolve(open.result);
+    open.onsuccess = () => {
+      const clear = open.result.transaction('runs', 'readwrite');
+      clear.objectStore('runs').clear();
+      clear.oncomplete = () => resolve(open.result);
+      clear.onerror = () => reject(clear.error);
+    };
     open.onerror = () => reject(open.error);
   });
   async function tx(kind, fn) {

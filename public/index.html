@@ -18,7 +18,7 @@
   <ol id="pipeline-stages" class="pipeline-stages" aria-label="현재 파일 처리 단계"><li data-phase="extracting"><span>1</span>문서 추출</li><li data-phase="aligning"><span>2</span>조문 정리</li><li data-phase="reviewing"><span>3</span>AI 검토·근거 확인</li><li data-phase="saving"><span>4</span>결과 저장</li></ol>
   <div class="progress-caption"><strong id="progress-count">전체 조문 수를 확인하고 있습니다.</strong><span id="progress-percent"></span></div>
   <progress id="article-progress" max="100" aria-label="현재 파일의 조문 처리 진행률"></progress>
-  <p id="progress-detail" class="muted small" role="status" aria-live="polite"></p><p class="small muted">진행률은 조문 수 기준이며 처리시간과 비례하지 않습니다. 새로고침하면 현재 파일과 대기 작업이 중단되고, 중단 전 완료된 조문의 결과는 보관됩니다.</p>
+  <p id="progress-detail" class="muted small" role="status" aria-live="polite"></p><p class="small muted">진행률은 조문 수 기준이며 처리시간과 비례하지 않습니다. 새로고침하면 검토가 중단되고 이번 접속의 결과도 지워집니다.</p>
 </section>
 </section>
 <section id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden>
@@ -36,6 +36,6 @@
 <div class="result-home"><button type="button" id="go-home" class="home-button"><span aria-hidden="true">⌂</span> 처음 화면으로</button></div></div></section>
 
 </main><footer><strong>규제심사 도우미 · 웹 버전</strong><p>AI 사전검토 참고 의견이며 최종 판단은 법무담당관실 및 관계기관의 검토가 필요함</p></footer></div>
-<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-header"><h2 id="help-title">이렇게 사용해 보세요</h2><button data-close="help-dialog" aria-label="이용 안내 닫기">닫기</button></div><ol class="help-steps"><li><strong>파일을 첨부하세요</strong><p>한글(HWPX) 신구조문대비표나 엑셀(XLSX) 목록을 추가하고 ‘검토 시작’을 누르세요. 첫 화면의 ‘양식 받기’에서 견본을 받을 수 있습니다.</p></li><li><strong>결과를 확인하세요</strong><p>조문을 선택하면 현행·개정안 원문과 최종 결론이 위에 나옵니다. 판단 이유는 펼쳐서 확인하세요.</p></li><li><strong>기준 근거를 확인하세요</strong><p>제공한 판단기준에서 인용한 문장과 적용 이유를 함께 확인하세요.</p></li></ol><p class="muted small">검토 결과와 API 키는 이 브라우저에만 저장되어 다시 열어도 남아 있습니다. 검토 중에 창을 닫으면 그때까지 끝난 조문만 남습니다.</p></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-header"><h2 id="help-title">이렇게 사용해 보세요</h2><button data-close="help-dialog" aria-label="이용 안내 닫기">닫기</button></div><ol class="help-steps"><li><strong>파일을 첨부하세요</strong><p>한글(HWPX) 신구조문대비표나 엑셀(XLSX) 목록을 추가하고 ‘검토 시작’을 누르세요. 첫 화면의 ‘양식 받기’에서 견본을 받을 수 있습니다.</p></li><li><strong>결과를 확인하세요</strong><p>조문을 선택하면 현행·개정안 원문과 최종 결론이 위에 나옵니다. 판단 이유는 펼쳐서 확인하세요.</p></li><li><strong>기준 근거를 확인하세요</strong><p>제공한 판단기준에서 인용한 문장과 적용 이유를 함께 확인하세요.</p></li></ol><p class="muted small">검토 결과는 이번 접속에서만 볼 수 있습니다. 다시 접속하거나 새로고침하면 지워지니 엑셀로 받아 두세요.</p></dialog>
 
 </body></html>
