@@ -1,0 +1,11 @@
+{
+  "name": "lawjudge-web",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node scripts/selftest.js",
+    "local": "node scripts/local-server.js"
+  }
+}

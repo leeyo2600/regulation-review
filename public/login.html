@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>규제심사 도우미 · 접속</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:#1e2837;background:#f7f9fc;font-size:16px;--navy:#16345c;--blue:#1d56bc;--muted:#4e5d70;--line:#c6d0dc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:32px 32px 28px;box-shadow:0 8px 24px rgba(22,52,92,.08)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:19px;font-weight:700;margin-bottom:22px}
+h1{font-size:24px;color:var(--navy);margin:0 0 8px;letter-spacing:-.5px}
+p{color:var(--muted);line-height:1.7;margin:0 0 20px;word-break:keep-all;font-size:15px}
+label{display:block;font-weight:600;color:var(--navy);margin-bottom:8px}
+input{font:inherit;width:100%;min-height:46px;padding:10px 12px;border:1px solid #98a8bd;border-radius:7px}
+input:focus{outline:3px solid #9cc0ff;outline-offset:1px;border-color:var(--blue)}
+button{font:inherit;width:100%;min-height:46px;margin-top:14px;border:1px solid var(--blue);border-radius:7px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button:hover{background:#164391}button:disabled{opacity:.6;cursor:wait}
+.error{color:#b3261e;font-size:14px;margin:12px 0 0;min-height:1.4em}
+.foot{font-size:13px;margin:18px 0 0}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand"><img src="/favicon.svg" alt="" width="32" height="32">규제심사 업무지원</div>
+  <h1>접속 암호</h1>
+  <p>이 사이트는 함께 쓰는 사람만 들어올 수 있습니다. 안내받은 암호를 넣어 주세요.</p>
+  <form id="form">
+    <label for="password">암호</label>
+    <input id="password" type="password" autocomplete="current-password" required autofocus>
+    <button id="submit" type="submit">들어가기</button>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+  <p class="foot">사이트에 들어올 때마다 암호를 묻습니다.</p>
+</main>
+<script>
+document.getElementById('form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = document.getElementById('submit'), error = document.getElementById('error');
+  button.disabled = true; error.textContent = '';
+  try {
+    const response = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: document.getElementById('password').value }) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || '들어가지 못했습니다. 다시 시도해 주세요.');
+    const next = new URLSearchParams(location.search).get('next') || '/';
+    location.replace(next.startsWith('/') && !next.startsWith('//') ? next : '/');
+  } catch (e) {
+    error.textContent = e.message;
+    document.getElementById('password').select();
+  } finally { button.disabled = false; }
+});
+</script>
+</body>
+</html>
